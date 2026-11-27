@@ -91,7 +91,7 @@ head_camera:
   #   - type "opencv":    supports video_id, serial_number, physical_path
   #   - type "uvc":       supports video_id, serial_number, physical_path
   #video_id: 0
-  serial_number: 12228052
+  serial_number: 10038126
   #physical_path: null
 
 # =====================================================
