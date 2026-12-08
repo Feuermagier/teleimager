@@ -47,7 +47,7 @@
 #   #video_id: 0
 #   serial_number: 347622071804
 #   #physical_path: null
-responser_port: 60008
+responser_port: 60000
 
 head_camera:
   # camera config
@@ -105,7 +105,7 @@ left_wrist_camera:
  webrtc_port : 60002
  webrtc_codec: h264
  type: realsense
- image_shape: [480, 640]
+ image_shape: [480, 848]
  binocular: false
  fps: 30
  # video_id: 2
@@ -122,7 +122,7 @@ right_wrist_camera:
  webrtc_port: 60003
  webrtc_codec: h264
  type: realsense
- image_shape: [480, 640]
+ image_shape: [480, 848]
  binocular: false
  fps: 30
  # video_id: 4
