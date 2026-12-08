@@ -47,6 +47,7 @@
 #   #video_id: 0
 #   serial_number: 347622071804
 #   #physical_path: null
+responser_port: 60008
 
 head_camera:
   # camera config
@@ -97,33 +98,33 @@ head_camera:
 # =====================================================
 # Left wrist camera configuration
 # =====================================================
-#left_wrist_camera:
-#  enable_zmq: true
-#  zmq_port : 55556
-#  enable_webrtc: true
-#  webrtc_port : 60002
-#  webrtc_codec: h264
-#  type: uvc
-#  image_shape: [480, 640]
-#  binocular: false
-#  fps: 30
-#  video_id: 2
-#  serial_number: 200901010001
-#  physical_path: null
+left_wrist_camera:
+ enable_zmq: true
+ zmq_port : 55556
+ enable_webrtc: true
+ webrtc_port : 60002
+ webrtc_codec: h264
+ type: realsense
+ image_shape: [480, 640]
+ binocular: false
+ fps: 30
+ # video_id: 2
+ serial_number: 260422274662
+ # physical_path: null
 
 # =====================================================
 # Right wrist camera configuration
 # =====================================================
-#right_wrist_camera:
-#  enable_zmq: true
-#  zmq_port : 55557
-#  enable_webrtc: true
-#  webrtc_port: 60003
-#  webrtc_codec: h264
-#  type: uvc
-#  image_shape: [480, 640]
-#  binocular: false
-#  fps: 30
-#  video_id: 4
-#  serial_number: 200901010002
-#  physical_path: null
+right_wrist_camera:
+ enable_zmq: true
+ zmq_port : 55557
+ enable_webrtc: true
+ webrtc_port: 60003
+ webrtc_codec: h264
+ type: realsense
+ image_shape: [480, 640]
+ binocular: false
+ fps: 30
+ # video_id: 4
+ serial_number: 260522271233
+ # physical_path: null

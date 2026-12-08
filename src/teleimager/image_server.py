@@ -431,11 +431,12 @@ class CameraFinder:
 class ImageServer:
     def __init__(
         self,
-        cam_config,
+        cam_config: dict,
         realsense_enable=False,
         camera_finder_verbose=False,
         isaacsim_enable=False,
     ):
+        responser_port = cam_config.pop("responser_port", 60000)
         self._cam_config = cam_config
         self._realsense_enable = realsense_enable
         self._isaacsim_enable = isaacsim_enable
@@ -443,7 +444,7 @@ class ImageServer:
         self._cameras: dict[str, BaseCamera] = {}
         if not self._isaacsim_enable:
             self._cam_finder = CameraFinder(realsense_enable, camera_finder_verbose)
-        self._responser = ZMQ_Responser(self._cam_config)
+        self._responser = ZMQ_Responser(self._cam_config, port=responser_port)
         self._zmq_publisher_manager = ZMQ_PublisherManager.get_instance()
         self._webrtc_publisher_manager = WebRTC_PublisherManager(CERT_PEM_PATH, KEY_PEM_PATH)
         self._publisher_threads = []  # keep references for graceful join

@@ -1,6 +1,7 @@
 import logging_mp
 import numpy as np
 import cv2
+import time
 
 
 from teleimager.cameras.base_camera import BaseCamera
@@ -50,8 +51,8 @@ class RealSenseCamera(BaseCamera):
         return (
             f"[RealSenseCamera: {self._cam_topic}] initialized with "
             f"{self._img_shape[0]}x{self._img_shape[1]} @ {self._fps} FPS.\n"
-            f"ZMQ: {'enabled, zmq_port=' + str(self._zmq_port) if self._enable_zmq else 'disabled'}; "
-            f"WebRTC: {'enabled, webrtc_port=' + str(self._webrtc_port) if self._enable_webrtc else 'disabled'}"
+            f"ZMQ: {'enabled, zmq_port=' + str(self._zmq_port) if self.enable_zmq else 'disabled'}; "
+            f"WebRTC: {'enabled, webrtc_port=' + str(self._webrtc_port) if self.enable_webrtc else 'disabled'}"
         )
 
     def check_pyrealsense2_install(self):
@@ -78,7 +79,7 @@ class RealSenseCamera(BaseCamera):
                 self._latest_depth = None
 
         bgr_numpy = np.asanyarray(color_frame.get_data())
-        self._webrtc_buffer.write(bgr_numpy)
+        self._webrtc_buffer.write((bgr_numpy, time.perf_counter()))
         
         if not self._ready.is_set():
             self._ready.set()
